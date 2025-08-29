@@ -1,0 +1,126 @@
+:root {
+    --buff: rgb(255, 193, 23);
+    --magic: rgb(93, 209, 255);
+    --melee: rgb(255, 87, 87);
+}
+
+.container {
+    display: flex;
+    flex-direction: row;
+    /* flex-direction: column; */
+    align-items: flex-start;
+    justify-content: flex-start;
+    background: #000;
+    zoom: 0.8;
+}
+.container .buff-group{
+    width: 84px;
+    /* height: 84px; */
+    display: flex;
+    flex-direction: column;
+    /* flex-direction: row; */
+    align-items: stretch;
+    justify-content: flex-start;
+}
+.container .buff-group .buff-countdown{
+    height: 30px;
+    background: #000;
+    font-size: 24px;
+    color: #fff;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: stretch;
+}
+.container .buff-group .buff-icon{
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+}
+.container .buff-group .buff-icon img{
+    display: block;
+    width: 72px;
+    height: auto;
+    border: 6px solid #000;
+}
+.container .buff-group .buff-icon.buff img{
+    border-color: var(--buff);
+}
+.container .buff-group .buff-icon.magic-break img{
+    border-color: var(--magic);
+}
+.container .buff-group .buff-icon.melee-break img{
+    border-color: var(--melee);
+}
+.container .buff-group .buff-icon.all-break img{
+    border-top-color: var(--melee);
+    border-right-color: var(--melee);
+    border-left-color: var(--magic);
+    border-bottom-color: var(--magic);
+}
+.container .buff-group .skill-icon{
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    position: relative;
+    width: 84px;
+    height: 84px;
+}
+.container .buff-group .skill-icon img{
+    width: 84px;
+}
+
+/* 双图标三角形分割样式 */
+.container .buff-group .skill-icon.dual-icon {
+    position: relative;
+    overflow: hidden;
+}
+
+.container .buff-group .skill-icon.dual-icon img {
+    position: absolute;
+    width: 84px;
+    height: 84px;
+    object-fit: cover;
+}
+
+.container .buff-group .skill-icon.dual-icon img:first-child {
+    clip-path: polygon(0 0, 100% 0, 0 100%);
+}
+
+.container .buff-group .skill-icon.dual-icon img:last-child {
+    clip-path: polygon(100% 0, 100% 100%, 0 100%);
+}
+.container .buff-group .name{
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    background: #525252;
+    color: #fff;
+    word-break: break-all;
+    font-size: 18px;
+}
+.container .buff-group .description{
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+    justify-content: center;
+    background: #000000;
+}
+.container .buff-group .description p{
+    color: #fff;
+    word-break: break-all;
+    font-size: 12px;
+    margin: 0;
+}
+.container .buff-group .description p.buff{
+    color: var(--buff);
+}
+.container .buff-group .description p.magic{
+    color: var(--magic);
+}
+.container .buff-group .description p.melee{
+    color: var(--melee);
+}
